@@ -24,3 +24,10 @@ The trade-off is that the rules are conservative. Windows also allows some names
 ## The awkward edge
 
 `validate_path` splits on a single separator and returns one result per segment, including an empty final segment when the path ends with the separator. That empty segment is reported as invalid, which is usually what you want: a path that ends in `/` does not name a file. If you are validating a directory prefix, strip the trailing separator first.
+
+## Design notes
+
+The window stores values eagerly rather than keeping running aggregates. Running
+sums drift with floating point over long streams, and recomputing from a small
+buffer is cheap enough that the drift is not worth the speed.
+
